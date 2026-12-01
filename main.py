@@ -7,6 +7,7 @@ The message: a Monday outage blamed on Friday's "temporary" hotfix,
 which was neither temporary nor a fix.
 """
 
+import re
 import sys
 from pathlib import Path
 
@@ -23,6 +24,9 @@ def validate_entry(text):
     """Competition gate: the entry must be 1-200 characters."""
     if not 1 <= len(text) <= MAX_CHARS:
         raise ValueError("entry must be 1-200 chars, got %d" % len(text))
+    # A commit message must open with a conventional-commit prefix.
+    if not re.match(r"^(fix|feat|docs|chore|refactor|test)(\(.+\))?: ", text):
+        raise ValueError("entry must start with a conventional-commit prefix")
     return text
 
 
